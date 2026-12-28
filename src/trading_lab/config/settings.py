@@ -1,0 +1,8 @@
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+api_key = os.getenv("DATACEDAR_API_KEY")
+
+if not api_key:
+    raise RuntimeError("Missing DATACEDAR_API_KEY environment variable")
