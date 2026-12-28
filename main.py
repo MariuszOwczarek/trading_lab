@@ -13,6 +13,9 @@ from trading_lab.domain.services.trend_analyzer import TrendAnalyzer
 from trading_lab.domain.services.volume_analyzer import VolumeAnalyzer
 from trading_lab.domain.services.volatility_analyzer import VolatilityAnalyzer
 from trading_lab.domain.services.momentum_analyzer import MomentumAnalyzer
+from trading_lab.domain.services.market_structure_analyzer import MarketStructureAnalyzer
+from trading_lab.domain.services.support_resistance_analyzer import SupportResistanceAnalyzer
+
 
 mapper = DataCedarMapper()
 
@@ -63,16 +66,30 @@ with HTTPClient() as http_client:
         # testowanie Analyzerow
         trend_analyzer = TrendAnalyzer()
         trend_analysis = trend_analyzer.analyze(market_snapshot)
-        print(trend_analysis)
+        #print(trend_analysis)
 
         volume_analyzer = VolumeAnalyzer()
         volume_analysis = volume_analyzer.analyze(market_snapshot)
-        print(volume_analysis)
+        #print(volume_analysis)
 
         volatility_analyzer = VolatilityAnalyzer()
         volatility_analysis = volatility_analyzer.analyze(market_snapshot)
-        print(volatility_analysis)
+        #print(volatility_analysis)
 
         momentum_analyzer = MomentumAnalyzer()
         momentum_analysis = momentum_analyzer.analyze(market_snapshot)
-        print(momentum_analysis)
+        #print(momentum_analysis)
+
+
+        # Market analyzer
+        analyzer = MarketStructureAnalyzer(lookback=2)
+        sorted_swings = analyzer.analyze(candles)
+        latest_swings = analyzer.get_latest_swings(sorted_swings)
+        direction = analyzer.determine_direction(sorted_swings)
+        build_analysis = analyzer.build_analysis(sorted_swings)
+
+        support_resistance_analyzer = SupportResistanceAnalyzer(tolerance_percentage=1.0)
+        levels = support_resistance_analyzer.build_levels(sorted_swings)
+
+        for level in levels:
+            print(level)
