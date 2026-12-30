@@ -54,6 +54,68 @@ class DatabaseInitializer:
                 started_at DESC
             );
 
+            CREATE TABLE IF NOT EXISTS orders (
+                order_id INTEGER PRIMARY KEY,
+                instrument_id INTEGER NOT NULL,
+                side TEXT NOT NULL
+                    CHECK (side IN ('BUY', 'SELL')),
+                quantity INTEGER NOT NULL
+                    CHECK (quantity > 0),
+                created_at TEXT NOT NULL,
+                status TEXT NOT NULL
+                    CHECK (status IN ('PENDING', 'FILLED', 'REJECTED', 'CANCELLED')),
+                FOREIGN KEY (instrument_id)
+                    REFERENCES instruments(id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_orders_status_created
+            ON orders (status, created_at);
+
+
+            CREATE TABLE IF NOT EXISTS executions (
+                execution_id TEXT PRIMARY KEY,
+                order_id INTEGER NOT NULL,
+                quantity INTEGER NOT NULL
+                    CHECK (quantity > 0),
+                price TEXT NOT NULL,
+                executed_at TEXT NOT NULL,
+                FOREIGN KEY (order_id)
+                    REFERENCES orders(order_id)
+            );
+
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_executions_order
+            ON executions(order_id);
+            
+
+            CREATE TABLE IF NOT EXISTS portfolio (
+                id INTEGER PRIMARY KEY CHECK (id = 1),
+                initial_capital TEXT NOT NULL,
+                cash TEXT NOT NULL,
+                realized_pnl TEXT NOT NULL DEFAULT '0',
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS positions (
+                instrument_id INTEGER PRIMARY KEY,
+                quantity INTEGER NOT NULL CHECK (quantity > 0),
+                average_entry_price TEXT NOT NULL,
+                FOREIGN KEY (instrument_id)
+                    REFERENCES instruments(id)
+            );
+
+            CREATE TABLE IF NOT EXISTS portfolio_snapshots (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                timestamp TEXT NOT NULL,
+                cash TEXT NOT NULL,
+                positions_value TEXT NOT NULL,
+                equity TEXT NOT NULL,
+                realized_pnl TEXT NOT NULL,
+                unrealized_pnl TEXT NOT NULL
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_portfolio_snapshots_timestamp
+            ON portfolio_snapshots(timestamp DESC);
+
         """)
 
         self._connection.commit()

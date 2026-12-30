@@ -256,14 +256,14 @@ class MarketStructureAnalyzer:
         if (
             latest_high.classification == SwingClassification.HH
             and latest_low.classification == SwingClassification.HL
-            and latest_high.timestamp < latest_low.timestamp
+            #and latest_high.timestamp < latest_low.timestamp
         ):
             return MarketStructureDirection.BULLISH
 
         if (
             latest_high.classification == SwingClassification.LH
             and latest_low.classification == SwingClassification.LL
-            and latest_high.timestamp < latest_low.timestamp
+            #and latest_high.timestamp < latest_low.timestamp
         ):
             return MarketStructureDirection.BEARISH
 
