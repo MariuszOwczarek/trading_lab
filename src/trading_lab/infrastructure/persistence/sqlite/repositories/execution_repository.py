@@ -1,5 +1,6 @@
 from trading_lab.domain.models.execution import Execution
 from trading_lab.infrastructure.persistence.sqlite.repositories.base_repository import BaseRepository
+from trading_lab.domain.models.order import OrderSide
 from datetime import datetime
 from decimal import Decimal
 
@@ -79,6 +80,44 @@ class ExecutionRepository(BaseRepository):
                 quantity=row[2],
                 price=Decimal(row[3]),
                 executed_at=datetime.fromisoformat(row[4])
+            )
+            executions_list.append(execution)
+        
+        return executions_list
+
+
+
+    def get_all_executions(self) -> list[Execution]:
+        sql_select = """
+            SELECT
+                e.execution_id,
+                e.order_id,
+                i.symbol,
+                o.side,
+                e.quantity,
+                e.price,
+                e.executed_at
+            FROM executions e
+            JOIN orders o ON e.order_id = o.order_id
+            JOIN instruments i ON o.instrument_id = i.id
+            ORDER BY e.executed_at ASC;
+        """
+
+        cursor = self._connection.execute(
+            sql_select,
+        )
+        rows = cursor.fetchall()
+
+        executions_list = []
+        for row in rows:        
+            execution = Execution(
+                execution_id=str(row[0]),
+                order_id=row[1],
+                symbol=row[2],
+                side=OrderSide(row[3]),
+                quantity=row[4],
+                price=Decimal(row[5]),
+                executed_at=datetime.fromisoformat(row[6])
             )
             executions_list.append(execution)
         

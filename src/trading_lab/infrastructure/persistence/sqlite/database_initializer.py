@@ -116,6 +116,25 @@ class DatabaseInitializer:
             CREATE INDEX IF NOT EXISTS idx_portfolio_snapshots_timestamp
             ON portfolio_snapshots(timestamp DESC);
 
+            CREATE TABLE IF NOT EXISTS decisions (
+                decision_id INTEGER PRIMARY KEY,
+                instrument_id INTEGER NOT NULL,
+                timestamp TEXT NOT NULL,
+                market_timestamp TEXT NOT NULL,
+                signal TEXT NOT NULL CHECK(signal IN ('BUY', 'SELL', 'HOLD', 'NO_TRADE')),
+                market_regime TEXT NOT NULL,
+                reason TEXT NOT NULL,
+                risk_approved INTEGER NOT NULL CHECK(risk_approved IN (0, 1)),
+                risk_reason TEXT NOT NULL,
+                FOREIGN KEY(instrument_id) REFERENCES instruments(id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_decisions_symbol_timestamp
+            ON decisions(instrument_id, timestamp DESC);
+
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_decisions_instrument_market_time
+            ON decisions(instrument_id, market_timestamp);
+
         """)
 
         self._connection.commit()
