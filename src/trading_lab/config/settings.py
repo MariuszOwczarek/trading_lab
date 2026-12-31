@@ -11,6 +11,10 @@ if not api_key:
 INITIAL_CAPITAL = Decimal("10000")
 RISK_PERCENTAGE = Decimal("1")
 
+MARKET_DATA_SOURCE = "json" # "datacedar"
+MARKET_SYMBOL = "gpw:CDR"
+MARKET_TIMEFRAME = "1D"
+
 MARKET_THRESHOLDS = {
 
     # TREND

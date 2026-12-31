@@ -3,8 +3,6 @@ from decimal import Decimal
 
 from trading_lab.config.settings import api_key, RISK_PERCENTAGE
 
-from trading_lab.domain.models.portfolio import Portfolio
-
 from trading_lab.domain.services.feature_engineering import FeatureEngineering
 from trading_lab.domain.services.market_snapshot_builder import MarketSnapshotBuilder
 from trading_lab.domain.services.trend_analyzer import TrendAnalyzer
@@ -23,27 +21,51 @@ from trading_lab.infrastructure.http_client.client import HTTPClient
 from trading_lab.infrastructure.market_data.datacedar.client import DataCedarClient
 from trading_lab.infrastructure.market_data.datacedar.mapper import DataCedarMapper
 from trading_lab.infrastructure.services.candle_validator import CandleValidator
+from trading_lab.infrastructure.market_data.json_provider.mapper import JsonMarketDataMapper
+from trading_lab.infrastructure.market_data.json_provider.client import JsonMarketDataClient
 
 from trading_lab.infrastructure.persistence.sqlite.repositories.instrument_repository import InstrumentRepository
 from trading_lab.infrastructure.persistence.sqlite.repositories.candle_repository import CandleRepository
+from trading_lab.config.settings import (
+    api_key,
+    RISK_PERCENTAGE,
+    MARKET_DATA_SOURCE,
+    MARKET_SYMBOL,
+    MARKET_TIMEFRAME
+)
 
+from typing import Literal
+from pathlib import Path
 
 class MarketAnalysisService:
 
     def __init__(self, connection):
         self.connection = connection
 
-    def load_market_data(self, symbol="gpw:CDR", timeframe="1D"):
-        mapper = DataCedarMapper()
+    def load_market_data(self, source=MARKET_DATA_SOURCE, symbol=MARKET_SYMBOL, timeframe=MARKET_TIMEFRAME):
+        
+        if source == "json":            
+            path = Path("data/json/test_data_2026.json")
+            client = JsonMarketDataClient(path=path)
+            raw_data = client.get_data_from_json()
+            mapper = JsonMarketDataMapper(raw_data=raw_data)
+            candles = mapper.map_data_to_candles(symbol, timeframe)
 
-        with HTTPClient() as http_client:
-            client = DataCedarClient(
-                api_key=api_key,
-                http_client=http_client,
-                mapper=mapper
-            )
+        elif source == "datacedar":
+            mapper = DataCedarMapper()
 
-            candles = client.get_bars(symbol, timeframe)
+            with HTTPClient() as http_client:
+                client = DataCedarClient(
+                    api_key=api_key,
+                    http_client=http_client,
+                    mapper=mapper
+                )
+
+                candles = client.get_bars(symbol, timeframe)
+        
+        else:
+            raise ValueError(f"Unsupported market data source: {source}")
+            
 
         validator = CandleValidator(candles)
         report = validator.run_validation()
@@ -54,10 +76,11 @@ class MarketAnalysisService:
 
         instrument_repository = InstrumentRepository(self.connection)
 
+        exchange, ticker = symbol.split(":")
         instrument_id = instrument_repository.save_instrument(
-            "CDR",
+            ticker.upper(),
             "CD PROJEKT",
-            "GPW",
+            exchange.upper(),
             "PLN",
             "Information Technology"
         )

@@ -26,7 +26,7 @@ from trading_lab.presentation.textual.app import StockProdigyApp
 
 def main():
 
-    with SQLiteConnection("data/trading.db") as db:
+    with SQLiteConnection("data/database/trading.db") as db:
         connection = db.connection
 
         # DATABASE
