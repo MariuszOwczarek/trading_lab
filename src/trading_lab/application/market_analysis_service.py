@@ -120,8 +120,13 @@ class MarketAnalysisService:
 
         sorted_swings = market_structure_analyzer.analyze(candles)
 
+        as_of = candles[-1].timestamp
+
         market_structure_analysis = (
-            market_structure_analyzer.build_analysis(sorted_swings)
+            market_structure_analyzer.build_analysis(
+                sorted_swings=sorted_swings,
+                as_of=as_of
+            )
         )
 
         # SUPPORT & RESISTANCE
@@ -130,7 +135,9 @@ class MarketAnalysisService:
         )
 
         support_resistance_levels = (
-            support_resistance_analyzer.build_levels(sorted_swings)
+            support_resistance_analyzer.build_levels(
+                market_structure_analysis.swings
+            )
         )
 
         market_state_builder = MarketStateBuilder(
@@ -160,7 +167,8 @@ class MarketAnalysisService:
         trend_analysis,
         momentum_analysis,
         volume_analysis,
-        market_snapshot
+        market_snapshot,
+        support_resistance_levels
     ):
 
         strategy = TrendFollowingStrategy(
@@ -168,7 +176,8 @@ class MarketAnalysisService:
             trend_analysis=trend_analysis,
             momentum_analysis=momentum_analysis,
             volume_analysis=volume_analysis,
-            market_snapshot=market_snapshot
+            market_snapshot=market_snapshot,
+            support_resistance_levels=support_resistance_levels
         )
 
         return strategy.generate_signal()
@@ -177,7 +186,7 @@ class MarketAnalysisService:
 
         risk_manager = RiskManager(
             capital=portfolio.calculate_equity({
-                signal.symbol: market_snapshot.close
+                signal.symbol: Decimal(str(market_snapshot.close))
             }),
             risk_percentage=RISK_PERCENTAGE
         )

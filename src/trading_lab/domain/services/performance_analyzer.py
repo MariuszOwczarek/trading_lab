@@ -255,8 +255,15 @@ class PerformanceAnalyzer:
         if not snapshots:
             return None
 
-        first_snapshot = min(snapshots, key=lambda item: item.timestamp)
-        last_snapshot = max(snapshots, key=lambda item: item.timestamp)
+        first_snapshot = min(
+            snapshots,
+            key=lambda item: item.timestamp
+        )
+
+        last_snapshot = max(
+            snapshots,
+            key=lambda item: item.timestamp
+        )
 
         initial_equity = self.portfolio.initial_capital
         final_equity = last_snapshot.equity
@@ -265,19 +272,22 @@ class PerformanceAnalyzer:
             return None
 
         elapsed_days = Decimal(str(
-            (last_snapshot.timestamp - first_snapshot.timestamp).total_seconds()
+            (
+                last_snapshot.timestamp
+                - first_snapshot.timestamp
+            ).total_seconds()
         )) / Decimal("86400")
 
-        if elapsed_days <= 0:
+        if elapsed_days < Decimal("30"):
             return None
 
         years = elapsed_days / Decimal("365.25")
 
         return (
-            (final_equity / initial_equity) ** (Decimal("1") / years)
+            (final_equity / initial_equity)
+            ** (Decimal("1") / years)
             - Decimal("1")
         ) * Decimal("100")
-
 
 
 
@@ -311,6 +321,7 @@ class PerformanceAnalyzer:
         cagr = self.calculate_cagr()
 
         summary = {
+            "initial_capital": self.portfolio.initial_capital,
             "realized_pnl": self.get_realized_pnl(),
             "unrealized_pnl": self.get_unrealized_pnl(market_prices),
             "equity": self.get_equity(market_prices),

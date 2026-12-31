@@ -6,6 +6,26 @@ from zoneinfo import ZoneInfo
 from trading_lab.domain.models.decision import Decision, DecisionSignal
 
 
+import logging
+
+logger = logging.getLogger("trading_debug")
+logger.setLevel(logging.DEBUG)
+
+file_handler = logging.FileHandler(
+    "trading_debug.log",
+    encoding="utf-8"
+)
+
+file_handler.setFormatter(
+    logging.Formatter("%(asctime)s | %(message)s")
+)
+
+logger.addHandler(file_handler)
+logger.propagate = False
+
+logger.error("LOGGER TEST")
+
+
 class TradingApplication:
 
     def __init__(
@@ -28,12 +48,16 @@ class TradingApplication:
 
     def run_cycle(self):
 
+        logger.error("RUN_CYCLE START")
+
         # MARKET DATA
+        logger.error("BEFORE MARKET DATA")
         candles, instrument_id = (
             self.market_analysis_service.load_market_data()
         )
 
         # MARKET ANALYSIS
+        logger.error("BEFORE MARKET ANALYSIS")
         (
             market_snapshot,
             trend_analysis,
@@ -49,22 +73,27 @@ class TradingApplication:
         )
 
         # SIGNAL
+        logger.error("BEFORE SIGNAL")
         signal = self.market_analysis_service.generate_signal(
             market_state,
             trend_analysis,
             momentum_analysis,
             volume_analysis,
-            market_snapshot
+            market_snapshot,
+            support_resistance_levels
         )
 
         # RISK
+        logger.error("BEFORE RISK")
         risk_assessment = self.market_analysis_service.assess_risk(
             signal,
             market_snapshot,
             self.portfolio
         )
-
+        logger.error("AFTER RISK")
+        
         # DECISION JOURNAL
+        logger.error("BEFORE DECISION JOURNAL")
         decision = Decision(
             decision_id=self.decision_repository.get_next_decision_id(),
             symbol=signal.symbol,
@@ -89,6 +118,8 @@ class TradingApplication:
                 raise
 
         # PENDING ORDERS
+
+        logger.error("STEP 1: pending orders")
         order_results = self.order_service.process_pending_orders(
             candles=candles,
             instrument_id=instrument_id,
@@ -98,6 +129,7 @@ class TradingApplication:
         )
 
         # NEW ORDER
+        logger.error("STEP 2: new order")
         new_order = self.order_service.generate_order(
             signal=signal,
             risk_assessment=risk_assessment,
@@ -107,11 +139,13 @@ class TradingApplication:
 
 
         # PERFORMANCE
+        logger.error("STEP 3: performance")
         market_prices = {
             signal.symbol: Decimal(str(market_snapshot.close))
         }
 
         # SNAPSHOT
+        logger.error("STEP 4: snapshot")
         portfolio_snapshot = self.portfolio_service.save_snapshot(
             market_prices
         )
@@ -125,6 +159,7 @@ class TradingApplication:
         decisions = self.decision_repository.get_all_decisions()
         pending_orders = self.order_repository.get_pending_orders()
         executions = self.portfolio_service.get_executions()
+
 
         return {
             "market_snapshot": market_snapshot,

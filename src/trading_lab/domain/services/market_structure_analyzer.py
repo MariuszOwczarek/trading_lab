@@ -2,6 +2,7 @@ from trading_lab.domain.models.candle import Candle
 from trading_lab.domain.models.swing_point import SwingPoint, SwingType, SwingClassification
 from trading_lab.domain.models.market_structure_analysis import MarketStructureAnalysis, MarketStructureDirection
 from dataclasses import replace
+from datetime import datetime
 import math
 
 class MarketStructureAnalyzer:
@@ -233,37 +234,51 @@ class MarketStructureAnalyzer:
         return last_classification
 
 
-    def determine_direction(self, swings: list[SwingPoint]) -> MarketStructureDirection:
+    def determine_direction(self, swings: list[SwingPoint], as_of: datetime,) -> MarketStructureDirection:
+
+        if as_of.tzinfo is None or as_of.utcoffset() is None:
+            raise ValueError("as_of must be timezone-aware")
+
+        confirmed_swings = [
+            swing for swing in swings
+            if swing.confirmed_at <= as_of
+        ]
+
         highs = [
-                swing for swing in swings
-                if swing.swing_type == SwingType.HIGH
-                and swing.classification is not None
+            swing for swing in confirmed_swings
+            if swing.swing_type == SwingType.HIGH
+            and swing.classification is not None
         ]
 
         lows = [
-                swing for swing in swings
-                if swing.swing_type == SwingType.LOW
-                and swing.classification is not None
-                ]
+            swing for swing in confirmed_swings
+            if swing.swing_type == SwingType.LOW
+            and swing.classification is not None
+        ]
 
-        latest_high = highs[-1] if highs else None
-        latest_low = lows[-1] if lows else None
+        latest_highs = highs[-2:]
+        latest_lows = lows[-2:]
 
-
-        if latest_high is None or latest_low is None:
+        if len(latest_highs) < 2 or len(latest_lows) < 2:
             return MarketStructureDirection.UNCERTAIN
 
+        high_classification = [
+            swing.classification for swing in latest_highs
+        ]
+
+        low_classification = [
+            swing.classification for swing in latest_lows
+        ]
+
         if (
-            latest_high.classification == SwingClassification.HH
-            and latest_low.classification == SwingClassification.HL
-            #and latest_high.timestamp < latest_low.timestamp
+            all(c == SwingClassification.HH for c in high_classification)
+            and all(c == SwingClassification.HL for c in low_classification)
         ):
             return MarketStructureDirection.BULLISH
 
         if (
-            latest_high.classification == SwingClassification.LH
-            and latest_low.classification == SwingClassification.LL
-            #and latest_high.timestamp < latest_low.timestamp
+            all(c == SwingClassification.LH for c in high_classification)
+            and all(c == SwingClassification.LL for c in low_classification)
         ):
             return MarketStructureDirection.BEARISH
 
@@ -271,9 +286,19 @@ class MarketStructureAnalyzer:
         
 
     
-    def build_analysis(self, sorted_swings: list[SwingPoint]) -> MarketStructureAnalysis:
-        latest_swings = self.get_latest_swings(sorted_swings)
-        direction = self.determine_direction(sorted_swings)
-        return MarketStructureAnalysis(swings=sorted_swings, latest_swings=latest_swings, direction=direction)
+    def build_analysis(self, sorted_swings: list[SwingPoint], as_of: datetime,) -> MarketStructureAnalysis:
+        confirmed_swings = [
+            swing for swing in sorted_swings
+            if swing.confirmed_at <= as_of
+        ]
+
+        latest_swings = self.get_latest_swings(confirmed_swings)
+        direction = self.determine_direction(confirmed_swings, as_of)
+
+        return MarketStructureAnalysis(
+            swings=confirmed_swings,
+            latest_swings=latest_swings,
+            direction=direction,
+        )
 
 

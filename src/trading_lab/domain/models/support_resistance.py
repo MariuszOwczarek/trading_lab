@@ -22,11 +22,15 @@ class SupportResistanceLevel:
         if not isinstance(self.price, Decimal):
             raise TypeError("Price must be Decimal")
         
-        if not self.price > 0:
-            raise ValueError("Price must be greater than 0")
-        
+
         if not self.price.is_finite():
             raise ValueError("Price must be finite")
+    
+        
+        if not self.price > 0:
+            raise ValueError("Price must be greater than 0")
+
+    
 
         if not isinstance(self.level_type, LevelType):
             raise TypeError("Level Type must be LevelType instance")

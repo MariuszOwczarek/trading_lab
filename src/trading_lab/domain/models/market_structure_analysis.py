@@ -13,5 +13,5 @@ class MarketStructureDirection(Enum):
 @dataclass(frozen=True, slots=True)
 class MarketStructureAnalysis:
     swings: list[SwingPoint]
-    latest_swings: dict[SwingClassification, SwingPoint | None]
+    latest_swings: dict[SwingClassification, list[SwingPoint]]
     direction: MarketStructureDirection

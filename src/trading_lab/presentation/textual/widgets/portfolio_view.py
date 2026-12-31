@@ -69,7 +69,7 @@ class PortfolioView(Static):
             positions_table.add_row(
                 symbol,
                 str(position.quantity),
-                f"{position.average_price} PLN",
+                f"{position.average_entry_price} PLN",
                 f"{market_value} PLN"
             )
 
