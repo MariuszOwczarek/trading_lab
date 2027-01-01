@@ -6,7 +6,19 @@ from dataclasses import asdict
 class FeatureEngineering:
 
     def __init__(self, candles: list[Candle]) -> None:
+        
+        if not isinstance(candles, list):
+            raise TypeError("candles must be list instance")
+
+        if not candles:
+            raise ValueError('candles list may not  be empty')
+
+        if not all(isinstance(candle, Candle) for candle in candles):
+            raise TypeError("all elements must be Candle instances")
+
+        
         self.candles = candles
+
 
 
     def to_dataframe(self) -> pd.DataFrame:
@@ -79,10 +91,10 @@ class FeatureEngineering:
 
         df["TR"] = df[["TR_1", "TR_2", "TR_3"]].max(axis=1)
 
-        initial_atr = df["TR"].rolling(window=14).mean().dropna().iloc[0]
+        initial_atr = df["TR"].iloc[1:15].mean()
         avg_atr = pd.Series(index=df.index, dtype="float64")
-        avg_atr.iloc[13] = initial_atr
-        for i in range(14, len(df)):
+        avg_atr.iloc[14] = initial_atr
+        for i in range(15, len(df)):
             avg_atr.iloc[i] = (avg_atr.iloc[i-1] * 13 + df["TR"].iloc[i]) / 14
         df["ATR_14"] = avg_atr
         return df
@@ -99,7 +111,14 @@ class FeatureEngineering:
         df["EMA_12"] = df["close"].ewm(span=12, adjust=False).mean()
         df["EMA_26"] = df["close"].ewm(span=26, adjust=False).mean()
         df["MACD"] = df["EMA_12"] - df["EMA_26"]
-        df["MACD_SIGNAL"] = df["MACD"].ewm(span=9, adjust=False).mean()
+        macd_for_signal = df["MACD"].where(df.index >= 25)
+
+        df["MACD_SIGNAL"] = (
+            macd_for_signal
+            .ewm(span=9, adjust=False, min_periods=9)
+            .mean()
+        )
+
         df["MACD_HIST"] = df["MACD"] - df["MACD_SIGNAL"]
         return df
 
@@ -120,19 +139,19 @@ class FeatureEngineering:
                     0
                 )
 
-        plus_dm_14 = df["PLUS_DM"].rolling(window=14).sum().dropna().iloc[0]
+        plus_dm_14 = df["PLUS_DM"].iloc[1:15].mean()
         avg_plus_dm_14 = pd.Series(index=df.index, dtype="float64")
-        avg_plus_dm_14.iloc[13] = plus_dm_14
+        avg_plus_dm_14.iloc[14] = plus_dm_14
 
-        for i in range(14, len(df)):
+        for i in range(15, len(df)):
             avg_plus_dm_14.iloc[i] = (avg_plus_dm_14.iloc[i-1] * 13 + df["PLUS_DM"].iloc[i]) / 14
         df["PLUS_DM_14"] = avg_plus_dm_14
 
-        minus_dm_14 = df["MINUS_DM"].rolling(window=14).sum().dropna().iloc[0]
+        minus_dm_14 = df["MINUS_DM"].iloc[1:15].mean()
         avg_minus_dm_14 = pd.Series(index=df.index, dtype="float64")
-        avg_minus_dm_14.iloc[13] = minus_dm_14
+        avg_minus_dm_14.iloc[14] = minus_dm_14
 
-        for i in range(14, len(df)):
+        for i in range(15, len(df)):
             avg_minus_dm_14.iloc[i] = (avg_minus_dm_14.iloc[i-1] * 13 + df["MINUS_DM"].iloc[i]) / 14
         df["MINUS_DM_14"] = avg_minus_dm_14
         
@@ -140,8 +159,17 @@ class FeatureEngineering:
 
 
     def calculate_directional_indicators(self, df: pd.DataFrame) -> pd.DataFrame:
-        df["PLUS_DI_14"] = 100 * (df["PLUS_DM_14"] / df["ATR_14"])
-        df["MINUS_DI_14"] = 100 * (df["MINUS_DM_14"] / df["ATR_14"])
+        df["PLUS_DI_14"] = np.where(
+            df["ATR_14"] > 0,
+            100 * df["PLUS_DM_14"] / df["ATR_14"],
+            np.nan
+        )
+
+        df["MINUS_DI_14"] = np.where(
+            df["ATR_14"] > 0,
+            100 * df["MINUS_DM_14"] / df["ATR_14"],
+            np.nan
+        )
         
         denominator = df["PLUS_DI_14"] + df["MINUS_DI_14"]
         df["DX_14"] = np.where(
@@ -172,7 +200,7 @@ class FeatureEngineering:
 
 
     def calculate_volume_sma(self, df: pd.DataFrame) -> pd.DataFrame:
-        df["VOLUME_SMA_20"] = df["volume"].rolling(window=20).mean()
+        df["VOLUME_SMA_20"] = df["volume"].rolling(window=20).mean().shift(1)
         return df
     
 

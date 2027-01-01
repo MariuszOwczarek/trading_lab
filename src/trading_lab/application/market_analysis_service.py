@@ -33,6 +33,8 @@ from trading_lab.config.settings import (
 
 from pathlib import Path
 
+
+
 class MarketAnalysisService:
 
     def __init__(self, connection, risk_manager_factory):
@@ -71,6 +73,7 @@ class MarketAnalysisService:
         if not candles:
             raise ValueError("No valid candles available for analysis.")
 
+
         instrument_repository = InstrumentRepository(self.connection)
 
         exchange, ticker = symbol.split(":")
@@ -95,6 +98,7 @@ class MarketAnalysisService:
             timeframe
         )
 
+
         return candles, instrument_id
 
     def analyze_market(self, candles, instrument_id):
@@ -102,6 +106,8 @@ class MarketAnalysisService:
         feature_engineering = FeatureEngineering(candles)
         _, analysis_df = feature_engineering.build()
 
+        last = analysis_df.iloc[-1]
+        
         market_snapshot = MarketSnapshotBuilder().build(
             latest=analysis_df.iloc[-1],
             instrument_id=instrument_id,

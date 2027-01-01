@@ -21,6 +21,7 @@ from trading_lab.application.market_analysis_service import MarketAnalysisServic
 from trading_lab.application.order_service import OrderService
 from trading_lab.application.portfolio_service import PortfolioService
 from trading_lab.application.trading_application import TradingApplication
+from trading_lab.application.diagnostic_collector import DiagnosticCollector
 
 from trading_lab.presentation.textual.app import StockProdigyApp
 
@@ -81,7 +82,7 @@ def main():
             connection=connection
         )
 
-        
+        diagnostic_collector = DiagnosticCollector()
         application = TradingApplication(
             connection=connection,
             market_analysis_service=market_analysis_service,
@@ -89,7 +90,8 @@ def main():
             portfolio_service=portfolio_service,
             portfolio=portfolio,
             decision_repository=decision_repository,
-            order_repository=order_repository
+            order_repository=order_repository,
+            diagnostic_collector=diagnostic_collector
         )
 
         ui = StockProdigyApp(

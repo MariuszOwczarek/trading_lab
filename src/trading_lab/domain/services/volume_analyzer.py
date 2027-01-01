@@ -4,6 +4,8 @@ from trading_lab.domain.models.volume_analysis import (
     VolumeLevel,
 )
 
+
+
 class VolumeAnalyzer:
     def analyze(self, market_snapshot: MarketSnapshot) -> VolumeAnalysis:
         volume = market_snapshot.volume
@@ -15,7 +17,7 @@ class VolumeAnalyzer:
             volume_ratio = volume / volume_sma_20
 
         level = self._classify_volume(volume_ratio)
-        
+     
         return VolumeAnalysis(
             level=level,
             current_volume=volume,

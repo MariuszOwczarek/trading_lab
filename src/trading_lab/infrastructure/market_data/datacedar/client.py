@@ -26,6 +26,7 @@ class DataCedarClient:
         )
 
         json_data = response.json()
+
         candles = self.mapper.map_to_candles(json_data)
 
         return candles

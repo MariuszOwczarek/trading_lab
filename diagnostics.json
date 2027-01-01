@@ -1,0 +1,935 @@
+{
+    "market_snapshot": {
+        "symbol": "CDR",
+        "instrument_id": 1,
+        "timeframe": "1D",
+        "timestamp": "2026-12-29T23:00:00+00:00",
+        "close": 304.8,
+        "rsi": 61.19642151239247,
+        "adx": 29.6270763609488,
+        "macd": 8.477480177943676,
+        "macd_signal": 8.181141909641578,
+        "atr": 8.427889539737164,
+        "plus_di": 23.461891875998933,
+        "minus_di": 11.900305235425225,
+        "bb_middle": 295.93,
+        "bb_upper": 315.4029610107569,
+        "bb_lower": 276.45703898924313,
+        "ema_20": 296.54170024343836,
+        "sma_20": 295.93,
+        "volume": 181535,
+        "volume_sma_20": 330404.1
+    },
+    "trend_analysis": {
+        "direction": "BULLISH",
+        "strength": "STRONG",
+        "adx_value": 29.6270763609488,
+        "bullish_score": 3,
+        "bearish_score": 0
+    },
+    "momentum_analysis": {
+        "direction": "BULLISH",
+        "strength": "MODERATE",
+        "rsi_value": 61.19642151239247,
+        "macd_value": 8.477480177943676,
+        "macd_signal": 8.181141909641578,
+        "momentum_score": 2
+    },
+    "volume_analysis": {
+        "level": "LOW",
+        "current_volume": 181535,
+        "average_volume": 330404.1,
+        "volume_ratio": 0.5494332546115499
+    },
+    "market_state": {
+        "regime": "TRENDING",
+        "timestamp": "2026-12-29T23:00:00+00:00"
+    },
+    "signal": {
+        "symbol": "CDR",
+        "signal_type": "BUY",
+        "timestamp": "2026-12-29T23:00:00+00:00",
+        "price": "304.8",
+        "reason": "Bullish trend confirmed by momentum"
+    },
+    "risk_assessment": {
+        "approved": true,
+        "risk_amount": "84.278895397371640",
+        "position_size": 5,
+        "stop_loss": "287.944220920525672",
+        "reason": "Risk assessment approved"
+    },
+    "decision": {
+        "decision_id": 2,
+        "symbol": "CDR",
+        "timestamp": "2027-01-01T21:09:03.522245+01:00",
+        "market_timestamp": "2026-12-29T23:00:00+00:00",
+        "signal": "BUY",
+        "market_regime": "TRENDING",
+        "reason": "Bullish trend confirmed by momentum",
+        "risk_approved": true,
+        "risk_reason": "Risk assessment approved"
+    },
+    "decisions": [
+        {
+            "decision_id": 1,
+            "symbol": "CDR",
+            "timestamp": "2027-01-01T21:08:54.354734+01:00",
+            "market_timestamp": "2026-12-29T23:00:00+00:00",
+            "signal": "BUY",
+            "market_regime": "TRENDING",
+            "reason": "Bullish trend confirmed by momentum",
+            "risk_approved": true,
+            "risk_reason": "Risk assessment approved"
+        }
+    ],
+    "order_results": [
+        {
+            "order_id": 1,
+            "status": "PENDING",
+            "reason": "Waiting for next candle"
+        }
+    ],
+    "new_order": null,
+    "pending_orders": [
+        {
+            "order_id": 1,
+            "symbol": "CDR",
+            "side": "BUY",
+            "quantity": 5,
+            "created_at": "2027-01-01T21:08:54.357104+01:00",
+            "status": "PENDING"
+        }
+    ],
+    "executions": [],
+    "portfolio": {
+        "initial_capital": "10000",
+        "cash": "10000",
+        "positions": {},
+        "realized_pnl": "0"
+    },
+    "performance": {
+        "initial_capital": "10000",
+        "realized_pnl": "0",
+        "unrealized_pnl": "0",
+        "equity": "10000",
+        "total_return": "0",
+        "max_drawdown": "0",
+        "snapshot_count": 3,
+        "equity_curve": [
+            [
+                "2027-01-01T20:08:54.358944+00:00",
+                "10000"
+            ],
+            [
+                "2027-01-01T20:09:00.769741+00:00",
+                "10000"
+            ],
+            [
+                "2027-01-01T20:09:03.522507+00:00",
+                "10000"
+            ]
+        ],
+        "latest_equity": "10000",
+        "profit_factor": null,
+        "winning_trades": 0,
+        "losing_trades": 0,
+        "win_rate": null,
+        "average_win": null,
+        "average_loss": null,
+        "expectancy": null,
+        "payoff_ratio": null,
+        "best_trade": null,
+        "worst_trade": null,
+        "total_closed_trades": 0,
+        "cagr": null
+    },
+    "portfolio_snapshot": {
+        "timestamp": "2027-01-01T20:09:03.522507+00:00",
+        "cash": "10000",
+        "positions_value": "0",
+        "equity": "10000",
+        "realized_pnl": "0",
+        "unrealized_pnl": "0"
+    },
+    "volatility_analysis": {
+        "level": "NORMAL",
+        "atr_value": 8.427889539737164,
+        "atr_percentage": 2.7650556232733474,
+        "bb_width": 13.160518373099636,
+        "bb_position": 0.7277517013231889
+    },
+    "market_structure_analysis": {
+        "swings": [
+            {
+                "swing_type": "LOW",
+                "price": "233.800002",
+                "timestamp": "2026-01-07T23:00:00+00:00",
+                "confirmed_at": "2026-01-11T23:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "246.800002",
+                "timestamp": "2026-01-07T23:00:00+00:00",
+                "confirmed_at": "2026-01-11T23:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "283",
+                "timestamp": "2026-01-15T23:00:00+00:00",
+                "confirmed_at": "2026-01-19T23:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "263",
+                "timestamp": "2026-01-20T23:00:00+00:00",
+                "confirmed_at": "2026-01-22T23:00:00+00:00",
+                "classification": "HL"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "262.399997",
+                "timestamp": "2026-01-26T23:00:00+00:00",
+                "confirmed_at": "2026-01-28T23:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "294",
+                "timestamp": "2026-01-28T23:00:00+00:00",
+                "confirmed_at": "2026-02-01T23:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "246.899997",
+                "timestamp": "2026-02-02T23:00:00+00:00",
+                "confirmed_at": "2026-02-04T23:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "240",
+                "timestamp": "2026-02-05T23:00:00+00:00",
+                "confirmed_at": "2026-02-09T23:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "252.899997",
+                "timestamp": "2026-02-10T23:00:00+00:00",
+                "confirmed_at": "2026-02-12T23:00:00+00:00",
+                "classification": "LH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "238.699998",
+                "timestamp": "2026-02-12T23:00:00+00:00",
+                "confirmed_at": "2026-02-16T23:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "250.5",
+                "timestamp": "2026-02-17T23:00:00+00:00",
+                "confirmed_at": "2026-02-19T23:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "LOW",
+                "price": "239.300002",
+                "timestamp": "2026-02-23T23:00:00+00:00",
+                "confirmed_at": "2026-02-25T23:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "251.899997",
+                "timestamp": "2026-02-25T23:00:00+00:00",
+                "confirmed_at": "2026-03-01T23:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "LOW",
+                "price": "231.699998",
+                "timestamp": "2026-03-01T23:00:00+00:00",
+                "confirmed_at": "2026-03-03T23:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "240",
+                "timestamp": "2026-03-08T23:00:00+00:00",
+                "confirmed_at": "2026-03-10T23:00:00+00:00",
+                "classification": "HL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "256.5",
+                "timestamp": "2026-03-09T23:00:00+00:00",
+                "confirmed_at": "2026-03-11T23:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "231",
+                "timestamp": "2026-03-18T23:00:00+00:00",
+                "confirmed_at": "2026-03-22T23:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "255.800002",
+                "timestamp": "2026-03-19T23:00:00+00:00",
+                "confirmed_at": "2026-03-23T23:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "LOW",
+                "price": "231.800002",
+                "timestamp": "2026-03-29T22:00:00+00:00",
+                "confirmed_at": "2026-03-31T22:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "256.299994",
+                "timestamp": "2026-04-07T22:00:00+00:00",
+                "confirmed_at": "2026-04-09T22:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "LOW",
+                "price": "240.100003",
+                "timestamp": "2026-04-12T22:00:00+00:00",
+                "confirmed_at": "2026-04-14T22:00:00+00:00",
+                "classification": "HL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "291",
+                "timestamp": "2026-04-16T22:00:00+00:00",
+                "confirmed_at": "2026-04-20T22:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "297",
+                "timestamp": "2026-04-21T22:00:00+00:00",
+                "confirmed_at": "2026-04-23T22:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "275.100003",
+                "timestamp": "2026-04-26T22:00:00+00:00",
+                "confirmed_at": "2026-04-28T22:00:00+00:00",
+                "classification": "HL"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "260.299994",
+                "timestamp": "2026-05-04T22:00:00+00:00",
+                "confirmed_at": "2026-05-06T22:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "254.399997",
+                "timestamp": "2026-05-12T22:00:00+00:00",
+                "confirmed_at": "2026-05-14T22:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "267.299994",
+                "timestamp": "2026-05-13T22:00:00+00:00",
+                "confirmed_at": "2026-05-17T22:00:00+00:00",
+                "classification": "LH"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "267.5",
+                "timestamp": "2026-05-18T22:00:00+00:00",
+                "confirmed_at": "2026-05-20T22:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "LOW",
+                "price": "249.300002",
+                "timestamp": "2026-05-20T22:00:00+00:00",
+                "confirmed_at": "2026-05-24T22:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "261.600003",
+                "timestamp": "2026-05-21T22:00:00+00:00",
+                "confirmed_at": "2026-05-25T22:00:00+00:00",
+                "classification": "LH"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "262.799994",
+                "timestamp": "2026-05-26T22:00:00+00:00",
+                "confirmed_at": "2026-05-28T22:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "238.199998",
+                "timestamp": "2026-05-31T22:00:00+00:00",
+                "confirmed_at": "2026-06-02T22:00:00+00:00",
+                "classification": "LH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "223.199998",
+                "timestamp": "2026-06-02T22:00:00+00:00",
+                "confirmed_at": "2026-06-07T22:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "218.6",
+                "timestamp": "2026-06-10T22:00:00+00:00",
+                "confirmed_at": "2026-06-14T22:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "229.6",
+                "timestamp": "2026-06-15T22:00:00+00:00",
+                "confirmed_at": "2026-06-17T22:00:00+00:00",
+                "classification": "LH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "220.3",
+                "timestamp": "2026-06-17T22:00:00+00:00",
+                "confirmed_at": "2026-06-21T22:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "232",
+                "timestamp": "2026-06-21T22:00:00+00:00",
+                "confirmed_at": "2026-06-23T22:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "211.3",
+                "timestamp": "2026-06-25T22:00:00+00:00",
+                "confirmed_at": "2026-06-29T22:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "238.4",
+                "timestamp": "2026-07-06T22:00:00+00:00",
+                "confirmed_at": "2026-07-08T22:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "230.2",
+                "timestamp": "2026-07-07T22:00:00+00:00",
+                "confirmed_at": "2026-07-09T22:00:00+00:00",
+                "classification": "HL"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "225.5",
+                "timestamp": "2026-07-13T22:00:00+00:00",
+                "confirmed_at": "2026-07-15T22:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "239.8",
+                "timestamp": "2026-07-15T22:00:00+00:00",
+                "confirmed_at": "2026-07-19T22:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "235.5",
+                "timestamp": "2026-07-21T22:00:00+00:00",
+                "confirmed_at": "2026-07-23T22:00:00+00:00",
+                "classification": "LH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "225",
+                "timestamp": "2026-07-22T22:00:00+00:00",
+                "confirmed_at": "2026-07-26T22:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "256.7",
+                "timestamp": "2026-07-29T22:00:00+00:00",
+                "confirmed_at": "2026-08-02T22:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "269",
+                "timestamp": "2026-08-12T22:00:00+00:00",
+                "confirmed_at": "2026-08-16T22:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "251.6",
+                "timestamp": "2026-08-18T22:00:00+00:00",
+                "confirmed_at": "2026-08-20T22:00:00+00:00",
+                "classification": "HL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "260.9",
+                "timestamp": "2026-08-20T22:00:00+00:00",
+                "confirmed_at": "2026-08-24T22:00:00+00:00",
+                "classification": "LH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "230.3",
+                "timestamp": "2026-08-26T22:00:00+00:00",
+                "confirmed_at": "2026-08-30T22:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "242",
+                "timestamp": "2026-09-02T22:00:00+00:00",
+                "confirmed_at": "2026-09-06T22:00:00+00:00",
+                "classification": "LH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "226",
+                "timestamp": "2026-09-03T22:00:00+00:00",
+                "confirmed_at": "2026-09-07T22:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "241.7",
+                "timestamp": "2026-09-07T22:00:00+00:00",
+                "confirmed_at": "2026-09-09T22:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "LOW",
+                "price": "228.6",
+                "timestamp": "2026-09-10T22:00:00+00:00",
+                "confirmed_at": "2026-09-14T22:00:00+00:00",
+                "classification": "HL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "250.6",
+                "timestamp": "2026-09-21T22:00:00+00:00",
+                "confirmed_at": "2026-09-23T22:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "244.3",
+                "timestamp": "2026-09-28T22:00:00+00:00",
+                "confirmed_at": "2026-09-30T22:00:00+00:00",
+                "classification": "HL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "258.1",
+                "timestamp": "2026-09-30T22:00:00+00:00",
+                "confirmed_at": "2026-10-04T22:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "252.4",
+                "timestamp": "2026-10-07T22:00:00+00:00",
+                "confirmed_at": "2026-10-11T22:00:00+00:00",
+                "classification": "HL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "268.5",
+                "timestamp": "2026-10-11T22:00:00+00:00",
+                "confirmed_at": "2026-10-13T22:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "270.8",
+                "timestamp": "2026-10-15T22:00:00+00:00",
+                "confirmed_at": "2026-10-19T22:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "LOW",
+                "price": "256.1",
+                "timestamp": "2026-10-18T22:00:00+00:00",
+                "confirmed_at": "2026-10-20T22:00:00+00:00",
+                "classification": "HL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "271.5",
+                "timestamp": "2026-10-20T22:00:00+00:00",
+                "confirmed_at": "2026-10-22T22:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "272.9",
+                "timestamp": "2026-10-25T23:00:00+00:00",
+                "confirmed_at": "2026-10-27T23:00:00+00:00",
+                "classification": null
+            },
+            {
+                "swing_type": "LOW",
+                "price": "250.5",
+                "timestamp": "2026-11-02T23:00:00+00:00",
+                "confirmed_at": "2026-11-04T23:00:00+00:00",
+                "classification": "LL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "285",
+                "timestamp": "2026-11-17T23:00:00+00:00",
+                "confirmed_at": "2026-11-19T23:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "254.4",
+                "timestamp": "2026-11-22T23:00:00+00:00",
+                "confirmed_at": "2026-11-24T23:00:00+00:00",
+                "classification": "HL"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "281.7",
+                "timestamp": "2026-12-09T23:00:00+00:00",
+                "confirmed_at": "2026-12-13T23:00:00+00:00",
+                "classification": "HL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "304",
+                "timestamp": "2026-12-14T23:00:00+00:00",
+                "confirmed_at": "2026-12-16T23:00:00+00:00",
+                "classification": "HH"
+            },
+            {
+                "swing_type": "LOW",
+                "price": "290.7",
+                "timestamp": "2026-12-15T23:00:00+00:00",
+                "confirmed_at": "2026-12-17T23:00:00+00:00",
+                "classification": "HL"
+            },
+            {
+                "swing_type": "HIGH",
+                "price": "313.9",
+                "timestamp": "2026-12-22T23:00:00+00:00",
+                "confirmed_at": "2026-12-28T23:00:00+00:00",
+                "classification": "HH"
+            }
+        ],
+        "latest_swings": {
+            "HH": [
+                {
+                    "swing_type": "HIGH",
+                    "price": "304",
+                    "timestamp": "2026-12-14T23:00:00+00:00",
+                    "confirmed_at": "2026-12-16T23:00:00+00:00",
+                    "classification": "HH"
+                },
+                {
+                    "swing_type": "HIGH",
+                    "price": "313.9",
+                    "timestamp": "2026-12-22T23:00:00+00:00",
+                    "confirmed_at": "2026-12-28T23:00:00+00:00",
+                    "classification": "HH"
+                }
+            ],
+            "HL": [
+                {
+                    "swing_type": "LOW",
+                    "price": "281.7",
+                    "timestamp": "2026-12-09T23:00:00+00:00",
+                    "confirmed_at": "2026-12-13T23:00:00+00:00",
+                    "classification": "HL"
+                },
+                {
+                    "swing_type": "LOW",
+                    "price": "290.7",
+                    "timestamp": "2026-12-15T23:00:00+00:00",
+                    "confirmed_at": "2026-12-17T23:00:00+00:00",
+                    "classification": "HL"
+                }
+            ],
+            "LH": [
+                {
+                    "swing_type": "HIGH",
+                    "price": "260.9",
+                    "timestamp": "2026-08-20T22:00:00+00:00",
+                    "confirmed_at": "2026-08-24T22:00:00+00:00",
+                    "classification": "LH"
+                },
+                {
+                    "swing_type": "HIGH",
+                    "price": "242",
+                    "timestamp": "2026-09-02T22:00:00+00:00",
+                    "confirmed_at": "2026-09-06T22:00:00+00:00",
+                    "classification": "LH"
+                }
+            ],
+            "LL": [
+                {
+                    "swing_type": "LOW",
+                    "price": "226",
+                    "timestamp": "2026-09-03T22:00:00+00:00",
+                    "confirmed_at": "2026-09-07T22:00:00+00:00",
+                    "classification": "LL"
+                },
+                {
+                    "swing_type": "LOW",
+                    "price": "250.5",
+                    "timestamp": "2026-11-02T23:00:00+00:00",
+                    "confirmed_at": "2026-11-04T23:00:00+00:00",
+                    "classification": "LL"
+                }
+            ]
+        },
+        "direction": "BULLISH"
+    },
+    "support_resistance_levels": [
+        {
+            "price": "211.3",
+            "level_type": "SUPPORT",
+            "touches": 1,
+            "first_seen": "2026-06-25T22:00:00+00:00",
+            "last_seen": "2026-06-25T22:00:00+00:00"
+        },
+        {
+            "price": "219.45",
+            "level_type": "SUPPORT",
+            "touches": 2,
+            "first_seen": "2026-06-10T22:00:00+00:00",
+            "last_seen": "2026-06-17T22:00:00+00:00"
+        },
+        {
+            "price": "224.9249995",
+            "level_type": "SUPPORT",
+            "touches": 4,
+            "first_seen": "2026-06-02T22:00:00+00:00",
+            "last_seen": "2026-09-03T22:00:00+00:00"
+        },
+        {
+            "price": "230.600000",
+            "level_type": "SUPPORT",
+            "touches": 6,
+            "first_seen": "2026-03-01T23:00:00+00:00",
+            "last_seen": "2026-09-10T22:00:00+00:00"
+        },
+        {
+            "price": "233.800002",
+            "level_type": "SUPPORT",
+            "touches": 1,
+            "first_seen": "2026-01-07T23:00:00+00:00",
+            "last_seen": "2026-01-07T23:00:00+00:00"
+        },
+        {
+            "price": "239.6200006",
+            "level_type": "SUPPORT",
+            "touches": 5,
+            "first_seen": "2026-02-05T23:00:00+00:00",
+            "last_seen": "2026-04-12T22:00:00+00:00"
+        },
+        {
+            "price": "244.3",
+            "level_type": "SUPPORT",
+            "touches": 1,
+            "first_seen": "2026-09-28T22:00:00+00:00",
+            "last_seen": "2026-09-28T22:00:00+00:00"
+        },
+        {
+            "price": "248.8999996666666666666666667",
+            "level_type": "SUPPORT",
+            "touches": 3,
+            "first_seen": "2026-02-02T23:00:00+00:00",
+            "last_seen": "2026-11-02T23:00:00+00:00"
+        },
+        {
+            "price": "253.19999925",
+            "level_type": "SUPPORT",
+            "touches": 4,
+            "first_seen": "2026-05-12T22:00:00+00:00",
+            "last_seen": "2026-11-22T23:00:00+00:00"
+        },
+        {
+            "price": "256.1",
+            "level_type": "SUPPORT",
+            "touches": 1,
+            "first_seen": "2026-10-18T22:00:00+00:00",
+            "last_seen": "2026-10-18T22:00:00+00:00"
+        },
+        {
+            "price": "261.899997",
+            "level_type": "SUPPORT",
+            "touches": 3,
+            "first_seen": "2026-01-20T23:00:00+00:00",
+            "last_seen": "2026-05-04T22:00:00+00:00"
+        },
+        {
+            "price": "275.100003",
+            "level_type": "SUPPORT",
+            "touches": 1,
+            "first_seen": "2026-04-26T22:00:00+00:00",
+            "last_seen": "2026-04-26T22:00:00+00:00"
+        },
+        {
+            "price": "281.7",
+            "level_type": "SUPPORT",
+            "touches": 1,
+            "first_seen": "2026-12-09T23:00:00+00:00",
+            "last_seen": "2026-12-09T23:00:00+00:00"
+        },
+        {
+            "price": "290.7",
+            "level_type": "SUPPORT",
+            "touches": 1,
+            "first_seen": "2026-12-15T23:00:00+00:00",
+            "last_seen": "2026-12-15T23:00:00+00:00"
+        },
+        {
+            "price": "229.6",
+            "level_type": "RESISTANCE",
+            "touches": 1,
+            "first_seen": "2026-06-15T22:00:00+00:00",
+            "last_seen": "2026-06-15T22:00:00+00:00"
+        },
+        {
+            "price": "232",
+            "level_type": "RESISTANCE",
+            "touches": 1,
+            "first_seen": "2026-06-21T22:00:00+00:00",
+            "last_seen": "2026-06-21T22:00:00+00:00"
+        },
+        {
+            "price": "235.5",
+            "level_type": "RESISTANCE",
+            "touches": 1,
+            "first_seen": "2026-07-21T22:00:00+00:00",
+            "last_seen": "2026-07-21T22:00:00+00:00"
+        },
+        {
+            "price": "238.7999993333333333333333333",
+            "level_type": "RESISTANCE",
+            "touches": 3,
+            "first_seen": "2026-05-31T22:00:00+00:00",
+            "last_seen": "2026-07-15T22:00:00+00:00"
+        },
+        {
+            "price": "241.85",
+            "level_type": "RESISTANCE",
+            "touches": 2,
+            "first_seen": "2026-09-02T22:00:00+00:00",
+            "last_seen": "2026-09-07T22:00:00+00:00"
+        },
+        {
+            "price": "246.800002",
+            "level_type": "RESISTANCE",
+            "touches": 1,
+            "first_seen": "2026-01-07T23:00:00+00:00",
+            "last_seen": "2026-01-07T23:00:00+00:00"
+        },
+        {
+            "price": "251.4749985",
+            "level_type": "RESISTANCE",
+            "touches": 4,
+            "first_seen": "2026-02-10T23:00:00+00:00",
+            "last_seen": "2026-09-21T22:00:00+00:00"
+        },
+        {
+            "price": "256.6799992",
+            "level_type": "RESISTANCE",
+            "touches": 5,
+            "first_seen": "2026-03-09T23:00:00+00:00",
+            "last_seen": "2026-09-30T22:00:00+00:00"
+        },
+        {
+            "price": "261.7666656666666666666666667",
+            "level_type": "RESISTANCE",
+            "touches": 3,
+            "first_seen": "2026-05-21T22:00:00+00:00",
+            "last_seen": "2026-08-20T22:00:00+00:00"
+        },
+        {
+            "price": "268.0749985",
+            "level_type": "RESISTANCE",
+            "touches": 4,
+            "first_seen": "2026-05-13T22:00:00+00:00",
+            "last_seen": "2026-10-11T22:00:00+00:00"
+        },
+        {
+            "price": "271.7333333333333333333333333",
+            "level_type": "RESISTANCE",
+            "touches": 3,
+            "first_seen": "2026-10-15T22:00:00+00:00",
+            "last_seen": "2026-10-25T23:00:00+00:00"
+        },
+        {
+            "price": "284",
+            "level_type": "RESISTANCE",
+            "touches": 2,
+            "first_seen": "2026-01-15T23:00:00+00:00",
+            "last_seen": "2026-11-17T23:00:00+00:00"
+        },
+        {
+            "price": "291",
+            "level_type": "RESISTANCE",
+            "touches": 1,
+            "first_seen": "2026-04-16T22:00:00+00:00",
+            "last_seen": "2026-04-16T22:00:00+00:00"
+        },
+        {
+            "price": "294",
+            "level_type": "RESISTANCE",
+            "touches": 1,
+            "first_seen": "2026-01-28T23:00:00+00:00",
+            "last_seen": "2026-01-28T23:00:00+00:00"
+        },
+        {
+            "price": "297",
+            "level_type": "RESISTANCE",
+            "touches": 1,
+            "first_seen": "2026-04-21T22:00:00+00:00",
+            "last_seen": "2026-04-21T22:00:00+00:00"
+        },
+        {
+            "price": "304",
+            "level_type": "RESISTANCE",
+            "touches": 1,
+            "first_seen": "2026-12-14T23:00:00+00:00",
+            "last_seen": "2026-12-14T23:00:00+00:00"
+        },
+        {
+            "price": "313.9",
+            "level_type": "RESISTANCE",
+            "touches": 1,
+            "first_seen": "2026-12-22T23:00:00+00:00",
+            "last_seen": "2026-12-22T23:00:00+00:00"
+        }
+    ]
+}
