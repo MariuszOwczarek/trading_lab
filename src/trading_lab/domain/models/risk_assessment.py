@@ -39,6 +39,10 @@ class RiskAssessment:
 
         
         if self.approved:
+
+            if self.risk_amount <= 0:
+                raise ValueError("Approved assessment must have positive risk_amount")
+
             if self.position_size <= 0:
                 raise ValueError("Approved assessment must have positive position_size")
 

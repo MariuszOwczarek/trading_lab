@@ -229,3 +229,36 @@ def test_rejected_assessment_must_have_zero_risk_amount():
             stop_loss=None,
             reason="Rejected"
         )
+
+@pytest.mark.parametrize("value", [None, "True", 0])
+def test_approved_must_be_boolean(value):
+    with pytest.raises(TypeError):
+        RiskAssessment(
+            approved=value,
+            risk_amount=Decimal("100"),
+            position_size=10,
+            stop_loss=Decimal("90"),
+            reason="Approved"
+        )
+
+@pytest.mark.parametrize("value", [None, "100", True])
+def test_position_size_rejects_invalid_types(value):
+    with pytest.raises(TypeError):
+        RiskAssessment(
+            approved=True,
+            risk_amount=Decimal("100"),
+            position_size=value,
+            stop_loss=Decimal("90"),
+            reason="Approved"
+        )
+
+
+def test_approved_assessment_requires_positive_risk_amount():
+    with pytest.raises(ValueError):
+        RiskAssessment(
+            approved=True,
+            risk_amount=Decimal("0"),
+            position_size=10,
+            stop_loss=Decimal("90"),
+            reason="Approved"
+        )

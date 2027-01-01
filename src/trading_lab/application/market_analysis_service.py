@@ -1,8 +1,6 @@
 
 from decimal import Decimal
 
-from trading_lab.config.settings import api_key, RISK_PERCENTAGE
-
 from trading_lab.domain.services.feature_engineering import FeatureEngineering
 from trading_lab.domain.services.market_snapshot_builder import MarketSnapshotBuilder
 from trading_lab.domain.services.trend_analyzer import TrendAnalyzer
@@ -12,7 +10,6 @@ from trading_lab.domain.services.momentum_analyzer import MomentumAnalyzer
 from trading_lab.domain.services.market_structure_analyzer import MarketStructureAnalyzer
 from trading_lab.domain.services.market_state_builder import MarketStateBuilder
 from trading_lab.domain.services.trend_following_strategy import TrendFollowingStrategy
-from trading_lab.domain.services.risk_manager import RiskManager
 from trading_lab.domain.services.support_resistance_analyzer import (
     SupportResistanceAnalyzer
 )
@@ -34,13 +31,13 @@ from trading_lab.config.settings import (
     MARKET_TIMEFRAME
 )
 
-from typing import Literal
 from pathlib import Path
 
 class MarketAnalysisService:
 
-    def __init__(self, connection):
+    def __init__(self, connection, risk_manager_factory):
         self.connection = connection
+        self.risk_manager_factory = risk_manager_factory
 
     def load_market_data(self, source=MARKET_DATA_SOURCE, symbol=MARKET_SYMBOL, timeframe=MARKET_TIMEFRAME):
         
@@ -182,12 +179,15 @@ class MarketAnalysisService:
 
         return strategy.generate_signal()
 
+
     def assess_risk(self, signal, market_snapshot, portfolio):
 
-        risk_manager = RiskManager(
-            capital=portfolio.calculate_equity({
-                signal.symbol: Decimal(str(market_snapshot.close))
-            }),
+        capital = portfolio.calculate_equity({
+            signal.symbol: Decimal(str(market_snapshot.close))
+        })
+
+        risk_manager = self.risk_manager_factory(
+            capital=capital,
             risk_percentage=RISK_PERCENTAGE
         )
 

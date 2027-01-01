@@ -28,7 +28,7 @@ class OrderService:
         self.execution_engine = ExecutionEngine()
 
     def validate_order(self, order, signal, risk_assessment, portfolio):
-
+        
         if order.side == OrderSide.BUY:
 
             if signal.signal_type == SignalType.SELL:
@@ -38,7 +38,10 @@ class OrderService:
                 return None, "BUY order waiting for BUY signal"
 
             if not risk_assessment.approved:
-                return None, "Risk assessment not approved"
+                return False, "Risk assessment not approved"
+
+            if order.quantity > risk_assessment.position_size:
+                return False, "Order quantity exceeds approved position size"
 
             return True, "BUY order approved"
 
@@ -80,6 +83,9 @@ class OrderService:
         pending_orders = self.order_repository.get_pending_orders()
 
         for order in pending_orders:
+            
+            if order.symbol != signal.symbol:
+                continue
 
             sessions_elapsed = sum(
                 1 for candle in candles

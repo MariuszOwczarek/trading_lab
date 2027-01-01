@@ -4,6 +4,7 @@ from decimal import Decimal
 from trading_lab.config.settings import INITIAL_CAPITAL
 
 from trading_lab.domain.models.portfolio import Portfolio
+from trading_lab.domain.services.risk_manager import RiskManager
 
 from trading_lab.infrastructure.persistence.sqlite.connection import SQLiteConnection
 from trading_lab.infrastructure.persistence.sqlite.database_initializer import DatabaseInitializer
@@ -22,6 +23,7 @@ from trading_lab.application.portfolio_service import PortfolioService
 from trading_lab.application.trading_application import TradingApplication
 
 from trading_lab.presentation.textual.app import StockProdigyApp
+
 
 
 def main():
@@ -58,7 +60,10 @@ def main():
         portfolio.positions = position_repository.get_positions()
 
         # APPLICATION SERVICES
-        market_analysis_service = MarketAnalysisService(connection)
+        market_analysis_service = MarketAnalysisService(
+            connection=connection,
+            risk_manager_factory=RiskManager
+        )
 
         order_service = OrderService(
             connection=connection,

@@ -54,4 +54,6 @@ class SwingPoint:
         if self.confirmed_at < self.timestamp:
             raise ValueError("Confirmed_at cannot be created before timestamp")
 
-
+        if self.classification is not None:
+            if not isinstance(self.classification, SwingClassification):
+                raise TypeError("Classification must be SwingClassification or None")

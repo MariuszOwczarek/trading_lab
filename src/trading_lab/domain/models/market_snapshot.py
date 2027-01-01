@@ -33,10 +33,14 @@ class MarketSnapshot:
             "ema_20", "sma_20", "volume_sma_20"
         )
 
-        for elem in numeric_fields:
-            value = getattr(self, elem)
+        for field_name in numeric_fields:
+            value = getattr(self, field_name)
+
+            if not isinstance(value, (int, float)) or isinstance(value, bool):
+                raise TypeError(f"{field_name} must be an int or float")
+
             if not math.isfinite(value):
-                raise ValueError(f"{elem} must be a finite number")
+                raise ValueError(f"{field_name} must be a finite number")
 
         
         if not 0 <= self.rsi <= 100:
@@ -66,17 +70,25 @@ class MarketSnapshot:
         if self.bb_lower > self.bb_middle:
             raise ValueError("BB_LOWER cannot be greater than BB_MIDDLE")
 
-        if self.bb_upper < self.bb_lower:
-            raise ValueError("BB_UPPER cannot be lower than BB_LOWER")
+        if not isinstance(self.symbol, str):
+            raise TypeError("Symbol must be a string")
 
         if not self.symbol.strip():
             raise ValueError("Symbol cannot be empty")
+        
 
         if not isinstance(self.instrument_id, int) or isinstance(self.instrument_id, bool) or self.instrument_id <= 0:
             raise ValueError("instrument_id must be a positive integer")
 
+        if not isinstance(self.timeframe, str):
+            raise TypeError("Timeframe must be a string")
+
         if not self.timeframe.strip():
             raise ValueError("Timeframe cannot be empty")
+        
+
+        if not isinstance(self.timestamp, datetime):
+            raise TypeError("Timestamp must be a datetime")
 
         if self.timestamp.tzinfo is None or self.timestamp.utcoffset() is None:
             raise ValueError("Timestamp must be timezone-aware")

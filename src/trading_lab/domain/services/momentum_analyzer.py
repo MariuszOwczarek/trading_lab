@@ -40,14 +40,15 @@ class MomentumAnalyzer:
         score = rsi_score + macd_score
 
         if score > 0:
-            return (MomentumDirection.BULLISH, score)
+            return MomentumDirection.BULLISH, score
+
         elif score < 0:
-            return (MomentumDirection.BEARISH, score)
-        elif score == 0:
-            if rsi_score == 0 and macd_score == 0:
-                return (MomentumDirection.NEUTRAL, score)
-            else:
-                return (MomentumDirection.UNCERTAIN, score)
+            return MomentumDirection.BEARISH, abs(score)
+
+        elif rsi_score == 0 and macd_score == 0:
+            return MomentumDirection.NEUTRAL, 0
+
+        return MomentumDirection.UNCERTAIN, 0
 
 
 

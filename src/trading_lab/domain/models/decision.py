@@ -40,11 +40,14 @@ class Decision:
         if self.timestamp.tzinfo is None or self.timestamp.utcoffset() is None:
             raise ValueError("timestamp must be timezone-aware")
 
+
         if not isinstance(self.market_timestamp, datetime):
             raise TypeError("market_timestamp must be a datetime")
 
+
         if self.market_timestamp.tzinfo is None or self.market_timestamp.utcoffset() is None:
             raise ValueError("market_timestamp must be timezone-aware")
+
 
         if not isinstance(self.signal, DecisionSignal):
             raise TypeError("signal must be a DecisionSignal")
@@ -66,3 +69,6 @@ class Decision:
 
         if not isinstance(self.risk_reason, str):
             raise TypeError("risk_reason must be a string")
+
+        if not self.risk_reason.strip():
+            raise ValueError("risk_reason cannot be empty")

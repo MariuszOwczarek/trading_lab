@@ -20,7 +20,7 @@ class MarketState:
             raise TypeError("Regime must be a MarketRegime instance")
 
         if not isinstance(self.timestamp, datetime):
-            raise TypeError("Timestamp must be a Datetime instance")
+            raise TypeError("Timestamp must be a datetime instance")
 
-        if self.timestamp.utcoffset() is None:
+        if self.timestamp.tzinfo is None or self.timestamp.utcoffset() is None:
             raise ValueError("Timestamp must be timezone-aware")

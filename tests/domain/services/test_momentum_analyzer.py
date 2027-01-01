@@ -47,7 +47,7 @@ def test_momentum_strength(rsi, expected_strength):
     "rsi, macd, macd_signal, expected_direction, expected_score",
     [
         (65, 6.0, 5.0, MomentumDirection.BULLISH, 2),
-        (35, 4.0, 5.0, MomentumDirection.BEARISH, -2),
+        (35, 4.0, 5.0, MomentumDirection.BEARISH, 2),
         (50, 5.0, 5.0, MomentumDirection.NEUTRAL, 0),
         (65, 4.0, 5.0, MomentumDirection.UNCERTAIN, 0),
         (60, 5.0, 4.0, MomentumDirection.BULLISH, 1),

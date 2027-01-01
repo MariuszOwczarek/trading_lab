@@ -341,7 +341,7 @@ def test_generate_signal_sell_when_bearish(strategy):
         rsi_value=40.0,
         macd_value=-5.0,
         macd_signal=-4.0,
-        momentum_score=-3
+        momentum_score=3
     )
 
     signal = strategy.generate_signal()
@@ -357,7 +357,7 @@ def test_generate_signal_no_trade_when_trend_and_momentum_disagree(strategy):
         rsi_value=40.0,
         macd_value=-5.0,
         macd_signal=-4.0,
-        momentum_score=-3
+        momentum_score=3
     )
 
     signal = strategy.generate_signal()

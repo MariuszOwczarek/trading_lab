@@ -23,17 +23,21 @@ class ExecutionRepository(BaseRepository):
 
 
 
-    def get_execution_by_id(self, execution_id: int) -> Execution | None:
+    def get_execution_by_id(self, execution_id: str) -> Execution | None:
         values = (execution_id,)
         sql_select = """
             SELECT
-                executions.execution_id,
-                executions.order_id,
-                executions.quantity,
-                executions.price,
-                executions.executed_at
-            FROM executions
-            WHERE executions.execution_id = ?;
+                e.execution_id,
+                e.order_id,
+                i.symbol,
+                o.side,
+                e.quantity,
+                e.price,
+                e.executed_at
+            FROM executions e
+            JOIN orders o ON e.order_id = o.order_id
+            JOIN instruments i ON o.instrument_id = i.id
+            WHERE e.execution_id = ?;
         """
 
         cursor = self._connection.execute(
@@ -44,13 +48,7 @@ class ExecutionRepository(BaseRepository):
         if row is None:
             return None
         
-        return Execution(
-            execution_id=str(row[0]),
-            order_id=row[1],
-            quantity=row[2],
-            price=Decimal(row[3]),
-            executed_at=datetime.fromisoformat(row[4])
-        )
+        return self._map_row_to_execution(row)
 
 
 
@@ -58,32 +56,26 @@ class ExecutionRepository(BaseRepository):
         values = (order_id,)
         sql_select = """
             SELECT
-                executions.execution_id,
-                executions.order_id,
-                executions.quantity,
-                executions.price,
-                executions.executed_at
-            FROM executions
-            WHERE executions.order_id = ?;
+                e.execution_id,
+                e.order_id,
+                i.symbol,
+                o.side,
+                e.quantity,
+                e.price,
+                e.executed_at
+            FROM executions e
+            JOIN orders o ON e.order_id = o.order_id
+            JOIN instruments i ON o.instrument_id = i.id
+            WHERE e.order_id = ?
+            ORDER BY e.executed_at ASC;
         """
 
         cursor = self._connection.execute(
             sql_select, values
         )
         rows = cursor.fetchall()
-
-        executions_list = []
-        for row in rows:        
-            execution = Execution(
-                execution_id=str(row[0]),
-                order_id=row[1],
-                quantity=row[2],
-                price=Decimal(row[3]),
-                executed_at=datetime.fromisoformat(row[4])
-            )
-            executions_list.append(execution)
-        
-        return executions_list
+       
+        return [self._map_row_to_execution(row) for row in rows]
 
 
 
@@ -107,18 +99,16 @@ class ExecutionRepository(BaseRepository):
             sql_select,
         )
         rows = cursor.fetchall()
-
-        executions_list = []
-        for row in rows:        
-            execution = Execution(
-                execution_id=str(row[0]),
-                order_id=row[1],
-                symbol=row[2],
-                side=OrderSide(row[3]),
-                quantity=row[4],
-                price=Decimal(row[5]),
-                executed_at=datetime.fromisoformat(row[6])
-            )
-            executions_list.append(execution)
         
-        return executions_list
+        return [self._map_row_to_execution(row) for row in rows]
+
+    def _map_row_to_execution(self, row) -> Execution:
+        return Execution(
+            execution_id=str(row[0]),
+            order_id=row[1],
+            symbol=row[2],
+            side=OrderSide(row[3]),
+            quantity=row[4],
+            price=Decimal(row[5]),
+            executed_at=datetime.fromisoformat(row[6])
+        )

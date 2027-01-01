@@ -27,7 +27,7 @@ class SupportResistanceLevel:
             raise ValueError("Price must be finite")
     
         
-        if not self.price > 0:
+        if self.price <= 0:
             raise ValueError("Price must be greater than 0")
 
     

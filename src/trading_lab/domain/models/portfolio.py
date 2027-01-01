@@ -139,6 +139,8 @@ class Portfolio:
     def get_unrealized_pnl(self, market_prices: dict[str, Decimal]) -> Decimal:
         pnl = Decimal("0")
 
+        self._validate_market_prices(market_prices)
+
         for symbol, position in self.positions.items():
             market_price = market_prices[symbol]
 
@@ -152,9 +154,37 @@ class Portfolio:
     def calculate_equity(self, market_prices: dict[str, Decimal]) -> Decimal:
         equity = self.cash
 
+        self._validate_market_prices(market_prices)
+
         for symbol, position in self.positions.items():
             market_price = market_prices[symbol]
             equity += position.quantity * market_price
 
         return equity
 
+
+    def _validate_market_prices(self, market_prices: dict[str, Decimal]) -> None:
+
+        if not isinstance(market_prices, dict):
+            raise TypeError("market_prices must be dict instance")
+
+
+        for key, value in market_prices.items():
+            if not isinstance(key, str):
+                raise TypeError("Key must be string")
+            
+            if not key.strip():
+                raise ValueError('Key cvannot be empty')
+
+
+
+            if not isinstance(value, Decimal):
+                raise TypeError("value must be Decimal instance")
+            
+            if not value.is_finite() or value <= 0:
+                raise ValueError("Price must be finite and greater than zero")
+
+            
+        for symbol in self.positions:
+            if symbol not in market_prices:
+                raise ValueError(f"Missing market price for {symbol}")
