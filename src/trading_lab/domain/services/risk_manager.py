@@ -89,7 +89,7 @@ class RiskManager:
                 approved=False,
                 risk_amount=Decimal("0"),
                 position_size=0,
-                stop_loss=Decimal("0.01"),
+                stop_loss=None,
                 reason="Signal is not BUY"
             )
 
@@ -103,16 +103,16 @@ class RiskManager:
             stop_loss=stop_loss
         )
 
-        risk_amount = (signal.price - stop_loss) * position_size
-
         if position_size <= 0:
             return RiskAssessment(
                 approved=False,
                 risk_amount=Decimal("0"),
                 position_size=0,
-                stop_loss=stop_loss,
+                stop_loss=None,
                 reason="Insufficient capital or excessive risk"
             )
+
+        risk_amount = (signal.price - stop_loss) * position_size
 
         return RiskAssessment(
             approved=True,
